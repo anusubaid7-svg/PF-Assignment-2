@@ -72,3 +72,32 @@ long long amount;
    return 0;
 }
 
+int main(void) {
+    int dig;
+   printf("Enter a 5 digit number: ");
+    scanf("%d",&dig);
+    int n1 = dig % 10;
+    int n2 = (dig/10) % 10;
+    int n3 = (dig/100) % 10;
+    int n4 = (dig/1000) % 10;
+    int n5 = (dig/10000) % 10;
+    printf("Digits: %d %d %d %d %d\n",n5,n4,n3,n2,n1);
+
+    int rever = (n1*10000)+(n2*1000)+(n3*100)+(n4*10)+n5;
+    printf("Reverse: %05d\n",rever);
+
+    printf("Sum: %d\n",n1+n2+n3+n4+n5);
+
+    int swap = (n1*10000)+(n4*1000)+(n3*100)+(n2*10)+n5;
+    printf("Swapped ends: %05d\n",swap);
+
+     int left = (n4*10000)+(n3*1000)+(n2*100)+(n1*10)+n5;
+    printf("shifted left: %05d\n",left);
+
+    int right = (n1 * 10000)+(n5 * 1000)+(n4 * 100)+(n3 * 10)+n2;
+    printf("Shifted right: %05d\n",right);
+
+    printf("Difference n-rever: %d\n",dig-rever);
+
+    return 0;
+}
