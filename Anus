@@ -17,3 +17,10 @@ int main(void)
     printf("+------------------------------------------+\n");
     return 0;
 }
+
+printf("#include <stdio.h>\nint main(void)\n{\nprintf(\"hello, \\\"world\\\"\\n\");\nreturn 0;\n}\n");
+    return 0;
+}
+
+
+
