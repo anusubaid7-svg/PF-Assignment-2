@@ -825,3 +825,91 @@ int goldbach(int n, int *p1, int *p2) {
             return 1; }}
     return 0;
 }
+
+#include <stdio.h>
+#include <math.h>
+
+double mySqrt(double a, int *iters);
+double myCbrt(double a, int *iters);
+double f(double x);
+double bisect(double lo, double hi, double tol, int *iters);
+
+int main() {
+    double a[4] = {2, 10, 0.0001, 1e10};
+    double mine, lib, error, root;
+    int i, iters, steps;
+
+    printf("Square root comparison:\n");
+    printf("a          mySqrt(a)           sqrt(a)             error       iters\n");
+
+    for (i = 0; i < 4; i++) {
+        mine = mySqrt(a[i], &iters);
+        lib = sqrt(a[i]);
+        error = fabs(mine - lib);
+
+        printf("%-10g %-19.12f %-19.12f %.2e %d\n",
+               a[i], mine, lib, error, iters);
+    }
+
+    mine = myCbrt(-27, &iters);
+    printf("\nmyCbrt(-27) = %.12f in %d iterations (cbrt: %.12f)\n",mine, iters, cbrt(-27));
+    steps = (int)ceil(log2(1.0 / 1e-10));
+    printf("\nPredicted bisection steps: %d\n", steps);
+    root = bisect(2, 3, 1e-10, &iters);
+    printf("Root of x^3 - 2x - 5 = %.10f after %d halvings\n",root, iters);
+    printf("f(root) = %.2e\n", f(root));
+    return 0;
+}
+
+double mySqrt(double a, int *iters) {
+    double x, old;
+    *iters = 0;
+    if (a < 0) {
+        return NAN;
+    }
+    if (a == 0) {
+        return 0;
+    }
+    x = a;
+    do {
+    old = x;
+    x = (x + a / x) / 2;
+    (*iters)++;
+    } while (fabs((x - old) / x) >= 1e-15);
+    
+    return x;
+}
+
+double myCbrt(double a, int *iters) {
+    double x, old;
+    *iters = 0;
+    if (a == 0) {
+        return 0;
+    }
+    x = a;
+    do {
+    old = x;
+    x = (2 * x + a / (x * x)) / 3;
+    (*iters)++;
+    } while (fabs((x - old) / x) >= 1e-15);
+    return x;
+}
+
+double f(double x) {
+    return x * x * x - 2 * x - 5;
+}
+
+double bisect(double lo, double hi, double tol, int *iters) {
+    double mid;
+    *iters = 0;
+    while ((hi - lo) / 2 > tol) {
+        mid = (lo + hi) / 2;
+        if (f(mid) * f(lo) < 0) {
+        hi = mid;
+        } else {
+        lo = mid;
+        }
+        (*iters)++;
+    }
+    return (lo + hi) / 2;
+}
