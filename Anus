@@ -1006,3 +1006,58 @@ void toPolar(double x, double y, double *r, double *deg) {
     if (*deg < 0) *deg = *deg + 360;
 }
 
+int factorial(int n, int d[]);
+
+int main() {
+    int n, d[3000], digits, i;
+    int sum = 0, zeros = 0;
+
+    printf("Enter a number (0-1000): ");
+    scanf("%d", &n);
+    if (n < 0 || n > 1000) {
+        printf("Invalid input\n");
+        return 0;
+    }
+    digits = factorial(n, d);
+    for (i = 0; i < digits; i++) {
+        sum = sum + d[i];
+    }
+    while (zeros < digits && d[zeros] == 0) {
+        zeros++;
+    }
+   printf("\n%d! has %d digits, digit sum: %d,Trailing zeros: %d\n",n,digits,sum,zeros);
+    printf("\n%d! = ", n);
+    if (digits <= 200) {
+        for (i = digits - 1; i >= 0; i--) {
+            printf("%d", d[i]);
+        }
+    } else {
+    for (i = digits - 1; i >= digits - 20; i--) {
+        printf("%d", d[i]);
+        }
+        printf("...");
+    }
+    return 0;
+}
+
+int factorial(int n, int d[]) {
+    int digits = 1, i, j, carry, result;
+
+    d[0] = 1;
+    for (i = 2; i <= n; i++) {
+        carry = 0;
+        for (j = 0; j < digits; j++) {
+            result = d[j] * i + carry;
+            d[j] = result % 10;
+            carry = result / 10;
+        }
+
+        while (carry > 0) {
+            d[digits] = carry % 10;
+            carry = carry / 10;
+            digits++;
+        }
+    }
+
+    return digits;
+}
