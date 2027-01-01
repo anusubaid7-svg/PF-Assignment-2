@@ -43,4 +43,32 @@ int main(void)
     return 0;
 }
 
+int main(void) {
+  long long s;
+    
+    scanf("%lld", &s);
+    long long yr   = s / 31536000;
+    long long days    = (s % 31536000) / 86400;
+    long long hrs   = (s % 86400) / 3600;
+    long long min = (s % 3600) / 60;
+    long long se = s % 60;
+
+    printf("%lld s = %lld years, %lld days,  %02lld:%02lld: \%02lld: \n", s, yr, days, hrs, min, se);
+
+
+long long amount;
+    scanf("%lld", &amount);
+
+    long long n5000 = amount / 5000;
+    long long n1000 = (amount % 5000) / 1000;
+    long long n500  = (amount % 1000) / 500;
+    long long n100  = (amount % 500) / 100;
+    long long n50   = (amount % 100) / 50;
+    long long n20   = (amount % 50) / 20;
+    long long n10   = ((amount % 50) % 20) / 10;
+    long long coins = amount % 10;
+ printf("5000: %lld\n1000: %lld\n500:  %lld\n100:  %lld\n50:   %lld\n20:   \
+%lld\n10:   %lld\nCoins: %lld\n",n5000, n1000, n500, n100, n50, n20, n10, coins); 
+   return 0;
+}
 
