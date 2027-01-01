@@ -1185,3 +1185,4 @@ int lastIndex(int arr[], int n, int target) {
     }
     return ans;
 }
+
