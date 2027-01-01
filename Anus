@@ -665,3 +665,163 @@ void ageYMD(int bd, int bm, int by, int td, int tm, int ty,
     *m = tm - bm;
     *d = td - bd;
 }
+
+#include <stdio.h>
+#include <limits.h>
+
+long long gcd(long long a, long long b);
+long long lcm(long long a, long long b);
+int isPrime(long long n);
+void printFactorization(long long n);
+long long eulerPhi(long long n);
+long long sumOfDivisors(long long n, int *count);
+int goldbach(int n, int *p1, int *p2);
+
+int main() {
+    long long a, b, g, l, n, sum, phi;
+    int count, i, p1, p2;
+
+    printf("Enter two numbers: ");
+    scanf("%lld %lld", &a, &b);
+
+    if (a <= 0 || b <= 0) {
+        printf("Invalid input\n");
+        return 0;
+    }
+    g = gcd(a, b);
+    l = lcm(a, b);
+    printf("gcd(%lld, %lld) = %lld, ", a, b, g);
+    if (l == -1) {
+        printf("lcm is too large\n");
+    } else {
+        printf("lcm = %lld\n", l);
+    }
+    printf("\n");
+    printf("%lld = ", a);
+    printFactorization(a);
+    printf("%lld = ", b);
+    printFactorization(b);
+    n = a;
+    phi = eulerPhi(n);
+    sum = sumOfDivisors(n, &count);
+
+    printf("%lld has %d divisors, their sum is %lld, phi(%lld) = %lld\n",
+           n, count, sum, n, phi);
+
+    printf("Perfect numbers below 10000: ");
+    for (i = 2; i < 10000; i++) {
+        sum = sumOfDivisors(i, &count);
+        if (sum - i == i) {
+ printf("%d ", i); }
+    }
+    printf("\nGoldbach: ");
+    for (i = 90; i <= 100; i += 2) {
+        if (goldbach(i, &p1, &p2)) {
+            printf("%d=%d+%d ", i, p1, p2);
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
+long long gcd(long long a, long long b) {
+    long long temp;
+    while (b != 0) {
+        temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+long long lcm(long long a, long long b) {
+    long long g = gcd(a, b);
+    a = a / g;
+    if (a > LLONG_MAX / b) {
+        return -1;
+    }
+    return a * b;
+}
+
+int isPrime(long long n) {
+    long long i;
+    if (n < 2) {
+        return 0;
+    }
+    for (i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void printFactorization(long long n) {
+    long long i;
+    int power, first = 1;
+
+    if (n == 1) {
+        printf("1\n");
+        return;
+    }
+
+    for (i = 2; i * i <= n; i++) {
+        power = 0;
+        while (n % i == 0) {
+            power++;
+            n = n / i;
+        }
+        if (power > 0) {
+            if (first == 0) {
+                printf(" x ");
+            }
+            printf("%lld", i);
+            if (power > 1) {
+                printf("^%d", power);
+            }
+            first = 0;
+        }
+    }
+
+    if (n > 1) {
+        if (first == 0) {
+            printf(" x ");
+        } printf("%lld", n);
+    }printf("\n");
+}
+long long eulerPhi(long long n) {
+    long long i, result = n;
+    for (i = 2; i * i <= n; i++) {
+     if (n % i == 0) {
+     while (n % i == 0) {
+      n = n / i;
+            }result = result - result / i;
+        }}
+    if (n > 1) {
+        result = result - result / n;
+    }
+    return result;}
+long long sumOfDivisors(long long n, int *count) {
+    long long i, sum = 0;
+    *count = 0;
+
+    for (i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            sum = sum + i;
+            (*count)++;
+            if (i != n / i) {
+                sum = sum + n / i;
+                (*count)++;}
+        }}
+    return sum;
+}
+int goldbach(int n, int *p1, int *p2) {
+    int i;
+    for (i = 2; i <= n / 2; i++) {
+        if (isPrime(i) && isPrime(n - i)) {
+            *p1 = i;
+            *p2 = n - i;
+            return 1; }}
+    return 0;
+}
