@@ -423,3 +423,94 @@ int main(void) {
         
     return 0;
 }
+
+int main() {
+    int epin,npin,pin = 2468,atmp,i = 0,choice,balance = 25000, amo, wamo = 0,limit=20000, tran = 0;
+
+    for (atmp = 1; atmp <= 3; atmp++) {
+        printf("Enter PIN: ");
+        scanf("%d", &epin);
+
+        if (epin == pin) {
+            i = 123456789;
+            break;}
+        else {printf("Incorrect PIN %d attempts left\n", 3 - atmp);}
+    }
+    if (i == 0) {
+        printf("\tCard blocked\n");
+        return 0;
+    }
+
+    while (1) {
+        printf("\n1. Balance\t2. Deposit\t3. Withdraw\t4. Change PIN\t5. Exit\t");
+        printf("\nChoice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Current Balance: Rs %d\n", balance);
+                break;
+
+            case 2:
+                printf("Enter deposit amount: Rs ");
+                scanf("%d", &amo);
+                if (amo <= 0) {
+                    printf("Invalid amount\n");
+               } else if (amo % 100 == 0)
+                {
+                tran++;
+                balance += amo;
+                printf("Deposited. New Balance: Rs %d\n",balance);
+                } else {
+                    printf("Deposit must be a positive multiple of 100.");
+                }
+                break;
+
+            case 3:
+                printf("Withdraw amount: ");
+                scanf("%d", &amo);
+                if (amo <= 0 || amo % 500 != 0) {
+                printf("Invalid amount \n");
+                } else if(wamo + amo > limit) {
+                printf("Daily limit exceeded. You can withdraw Rs %d more today.",limit-wamo);
+                } else {
+                    balance -= amo;
+                    wamo += amo;
+                   int n5000 = amo / 5000;
+                   int rem = amo % 5000;
+                   int n1000 = rem / 1000;
+                   rem = rem % 1000;
+                   int n500 = rem / 500;
+
+                printf("Notes: 5000 x %d, 1000 x %d, 500 x %d\n", n5000, n1000, n500);
+                printf("Balance: Rs %d\n", balance);
+                tran++;
+                }
+                break;
+
+            case 4:
+                printf("New PIN: ");
+                scanf("%d", &npin);
+                printf("Confirm: ");
+                scanf("%d", &epin);
+                if (npin < 1000 || npin > 9999) {
+                printf("Invalid PIN. Must be 4 digits.\n");
+                } else if (npin != epin) {
+                printf("PINs do not match.\n");
+                } else {
+                pin = npin;
+                printf("PIN changed.\n");
+     
+                }
+                break;
+
+            case 5:
+              printf("%d transaction(s). Goodbye.\n", tran);
+                return 0;
+
+            default:
+                printf("Invalid choice.\n");
+        }
+    }
+    return 0;
+}
