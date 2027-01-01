@@ -215,3 +215,64 @@ int main() {
 
     return 0;
 }
+
+int main() {
+    long long n, i, num, steps, peak;
+   long long max_steps = 0, max_start = 1,max_peak = 1,                  
+   peak_start = 1;
+   printf("Upper limit N: ");
+    scanf("%lld", &n);
+
+    if (n <= 1) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    for (i = 1; i < n; i++) {
+        num = i;
+        steps = 0;
+        peak = i;
+
+        while (num != 1) {
+            if (num % 2 == 0) {
+                num = num / 2;
+            } else {
+                num = 3 * num + 1;
+            }
+            steps++;
+
+            if (num > peak) {
+                peak = num;
+            }
+        }
+
+        if (steps > max_steps) {
+            max_steps = steps;
+            max_start = i;
+        }
+        if (peak > max_peak) {
+            max_peak = peak;
+            peak_start = i;
+        }
+    }
+
+    printf("Longest chain: start = %lld (steps = %lld)\n", max_start, max_steps);
+    printf("Highest peak: start = %lld (peak = %lld)\n", peak_start, max_peak);
+
+    printf("First 12 terms of longest chain:");
+    num = max_start;
+    for (int j = 0; j < 12; j++) {
+        printf(" %lld", num);
+        if (num == 1) {
+            break;
+        }
+        if (num % 2 == 0) {
+            num = num / 2;
+        } else {
+            num = 3 * num + 1;
+        }
+    } printf("\n");
+
+    return 0;
+}
+
